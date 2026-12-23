@@ -1,0 +1,16 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-foreign (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: complete
+Result: findings (exit code 1)
+
+[ERROR] XA-APACHE-LISTEN-FOREIGN
+  Summary: Another service appears to hold 127.0.0.1:80, which Apache is configured to use.
+  Evidence:
+    - Apache is configured to listen on 127.0.0.1:80 (config line 3)
+    - A listener was observed on 127.0.0.1:80
+    - Owner was attested as a different, non-XAMPP service: Synthetic web server A
+  What this means: This is potential contention evidence from a snapshot; it cannot prove why Apache failed to start. That service may be intentional, so it has been left untouched.
+  Next step: Decide whether that service is needed before changing anything; if Apache needs another port, plan that change separately (this tool does not edit configuration).
+
+Nothing was changed: no files, services or settings were modified.

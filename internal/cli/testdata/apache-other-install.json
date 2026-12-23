@@ -1,0 +1,36 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-other-install",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "complete",
+    "unknowns": []
+  },
+  "result": {
+    "exitCode": 1,
+    "status": "findings"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-LISTEN-OTHER-INSTALL",
+      "severity": "error",
+      "summary": "Another XAMPP installation appears to hold 127.0.0.1:80, which Apache is configured to use.",
+      "evidence": [
+        "Apache is configured to listen on 127.0.0.1:80 (config line 2)",
+        "A listener was observed on 127.0.0.1:80",
+        "Owner was attested as a different installation: synthetic-install-other"
+      ],
+      "explanation": "This is potential contention evidence from a snapshot; it cannot prove why Apache failed to start. Both installations have been left untouched.",
+      "nextStep": "Choose which installation should use this endpoint; do not run both on the same port."
+    }
+  ]
+}

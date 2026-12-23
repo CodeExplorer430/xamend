@@ -1,0 +1,5 @@
+# Keep golden output, fixtures and Go sources byte-stable across platforms.
+*.go text eol=lf
+*.conf text eol=lf
+internal/cli/testdata/* text eol=lf
+*.md text eol=lf

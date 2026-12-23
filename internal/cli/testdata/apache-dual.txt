@@ -1,0 +1,19 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-dual (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: incomplete
+Result: incomplete (exit code 3)
+
+[WARN] XA-APACHE-DUALSTACK-UNKNOWN
+  Summary: Overlap between [::]:80 and 127.0.0.1:80 depends on dual-stack behavior.
+  Evidence:
+    - Apache is configured to listen on [::]:80 (config line 2)
+    - A listener was observed on 127.0.0.1:80
+    - Whether an IPv6 wildcard also covers IPv4 depends on the operating system.
+  What this means: Neither a conflict nor an all-clear can be stated.
+  Next step: Use an explicit address for each IP family in Listen, or verify the behavior on the target system.
+
+Still unknown:
+  - dual-stack: [::]:80 vs 127.0.0.1:80
+
+Nothing was changed: no files, services or settings were modified.

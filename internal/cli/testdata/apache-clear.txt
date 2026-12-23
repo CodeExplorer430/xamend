@@ -1,0 +1,14 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-clear (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: complete
+Result: clear (exit code 0)
+
+[INFO] XA-APACHE-NO-OVERLAP
+  Summary: No overlap was observed between the configured and observed endpoints.
+  Evidence:
+    - Complete simulated snapshot; 1 configured, 0 observed.
+  What this means: This is not a health check and rules out only this kind of listener overlap.
+  Next step: If Apache still fails to start, read the specific message in that installation's Apache error log.
+
+Nothing was changed: no files, services or settings were modified.

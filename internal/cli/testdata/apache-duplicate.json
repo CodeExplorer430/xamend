@@ -1,0 +1,35 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-duplicate",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "complete",
+    "unknowns": []
+  },
+  "result": {
+    "exitCode": 1,
+    "status": "findings"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-LISTEN-DUPLICATE",
+      "severity": "error",
+      "summary": "The same Listen endpoint 127.0.0.1:80 is declared more than once.",
+      "evidence": [
+        "Identical active Listen directives (config lines 2, 3)",
+        "No outside listener is needed for this finding."
+      ],
+      "explanation": "Duplicate active Listen directives are an internal configuration error that can stop Apache from starting.",
+      "nextStep": "After making a backup, keep one of the duplicate Listen lines (this tool does not edit files)."
+    }
+  ]
+}

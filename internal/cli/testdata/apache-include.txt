@@ -1,0 +1,17 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-include (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: incomplete
+Result: incomplete (exit code 3)
+
+[WARN] XA-APACHE-CONFIG-INCOMPLETE
+  Summary: The configuration could not be fully modeled.
+  Evidence:
+    - Unmodeled constructs: include (config line 3)
+  What this means: Includes, variables, conditionals, unsupported forms or invalid syntax prevent a complete answer, so no all-clear is given.
+  Next step: Review the listed lines manually, or supply a flattened Listen configuration.
+
+Still unknown:
+  - config-include: configuration cannot be fully modeled
+
+Nothing was changed: no files, services or settings were modified.
