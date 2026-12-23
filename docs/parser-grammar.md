@@ -28,5 +28,15 @@ All other directives (including ones containing `${…}`) are skipped without me
 
 Exceeding a limit stops parsing and yields an incomplete result; no partial all-clear is produced.
 
+## Resulting state
+| Parse result | State |
+|---|---|
+| At least one valid `Listen`, no issue | complete |
+| Any issue, including no `Listen` and a limit reached part-way | partial; valid `Listen` lines are kept |
+| Input larger than the size limit | unavailable; nothing is read |
+| Never parsed | unknown |
+
+Contradictory values built by other code are invalid. Only *complete* can lead to an all-clear (ADR-0005).
+
 ## Known gaps
 Quoted values, backslash escapes, `Listen` inside conditional sections, per-platform default bindings, and intra-config overlap other than exact duplicates are not analysed.

@@ -1,6 +1,6 @@
 # Native test matrix — spec 002
 
-Status: specification only. No test here has been written or run.
+Status: specification only, except the pure-model part of NAT-017 (zero, contradictory and unlisted values), which exists as L1 tests since T01. No provider, buffer or native test has been written or run.
 
 ## Levels
 | Level | What runs | Proves | Does not prove |

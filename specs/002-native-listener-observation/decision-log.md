@@ -23,6 +23,7 @@
 | E17 | The existing issue kinds are the configuration's reasons; no second list | One closed list already exists and is in the v1 output | In T01 |
 | E18 | Contradictory evidence is `Invalid`, not repaired | Guessing which half is right could hide a gap | In T01 |
 | E19 | Reasons are not shown in v1 | Fixture output must stay byte-identical; v2 will show them (T02) | In T01 |
+| E21 | An observed entry without an address is malformed; before, it was a dual-stack question | It carries no evidence about either IP family | In T01 |
 | E20 | A digest computed here proves which file was used, not that the vendor made it | Owner, 2026-12-24 | **Accepted**; see `test-infrastructure.md` §2 |
 
 ## Draft clauses that went beyond the owner's decisions

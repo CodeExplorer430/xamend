@@ -24,4 +24,4 @@ Status: **Accepted** for the numbered decision (owner, 2026-12-24) · Items unde
 - A boolean `Complete`: also safe at zero, but cannot say why coverage is missing.
 
 ## Consequences
-Touches `listener`, `apacheconf`, `diagnose`, `fixtures` and tests. Fixture output must stay byte-identical, which the existing goldens check.
+Implemented by spec 002 T01. Touches `listener`, `apacheconf`, `diagnose`, `fixtures` and tests. Fixture output must stay byte-identical, which the existing goldens check.

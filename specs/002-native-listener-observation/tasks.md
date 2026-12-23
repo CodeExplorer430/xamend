@@ -1,6 +1,6 @@
 # Tasks — spec 002
 
-**T01 is authorized** (owner, 2026-12-24) and in progress. All other tasks are TODO and **not authorized**. Each is one pull request. Order and dependencies are in `plan.md`.
+**T01 is authorized** (owner, 2026-12-24) and DONE: implemented with local evidence in `handoff.md`, not yet accepted. All other tasks are TODO and **not authorized**. Each is one pull request. Order and dependencies are in `plan.md`.
 
 | Task | Requirements | Write paths | Tests / evidence | Where verifiable |
 |---|---|---|---|---|
@@ -17,6 +17,16 @@
 | T11 Reconcile and hand off | all | specs, docs | Checklist, traceability | Ubuntu |
 
 The owner reserved a separate specification for distribution acquisition and the integration laboratory: **003**, `xampp-integration-lab` (see `specs/README.md`). It has no package yet. T09 stays listed here only to show the order; it will be specified and approved there.
+
+## T01: finding → requirement → code → test
+| Finding | Requirements | Code | Tests |
+|---|---|---|---|
+| F-009 snapshot | N01–N06 | `listener/coverage.go` (`Completeness`, `Reason`, `Effective`, `Snapshot.Coverage`), `Observed.Valid`, `diagnose.Run` | `TestCoverage`, `TestEveryReasonAndStateHasAStableName`, `TestMissingEvidenceIsIncomplete`, `TestMalformedObservation*`, `TestMissingAddressIsNotADualStackQuestion`, `TestEverySnapshotState` |
+| F-009 configuration | N03–N05 | `apacheconf.Config.State`, `Config.Coverage`, `Parse` | `TestParseState`, `TestCoverageOfHandBuiltConfig`, `TestInvalidConfiguration`, `TestUnlistedIssueKindIsNotRepeated`, `FuzzParse` |
+| F-013 | N07 | `Owner.Classify` | `TestClassifyWithoutAnIdentity`, `TestMissingSelectedInstallation` |
+| F-014 | N08 | `String` methods of the four enums, `Result.Outcome` | `TestStringOfUnlistedValuesIsSafe`, `TestUnlistedSeverity`, `TestOutcomeNeverIgnoresUnknowns` |
+| Invariants | N02 N05 N07 | all of the above | `FuzzRunFailsClosed` |
+| Fixtures unchanged | N31 | `fixtures` | `TestFixturesDeclareTheirCoverage`, existing goldens through the binary |
 
 ## Traceability
 | Objective | Requirements | Tasks | Scenarios |

@@ -52,22 +52,22 @@ func xampp(ref string) listener.Observed {
 		Attestation: &listener.Attestation{Kind: listener.AttestXAMPP, InstallRef: ref}}}
 }
 
-func snap(c listener.Completeness, l ...listener.Observed) listener.Snapshot {
-	return listener.Snapshot{Completeness: c, Listeners: l}
+func complete(l ...listener.Observed) listener.Snapshot {
+	return listener.Snapshot{Completeness: listener.Complete, Listeners: l}
 }
 
 func table() map[string]listener.Snapshot {
 	hidden := listener.Observed{Endpoint: ep("127.0.0.1", 80), Owner: listener.Owner{Hidden: true}}
 	return map[string]listener.Snapshot{
-		"apache-foreign":       snap(listener.Complete, other("127.0.0.1")),
-		"apache-self":          snap(listener.Complete, xampp(SelectedRef)),
-		"apache-other-install": snap(listener.Complete, xampp(otherRef)),
-		"apache-clear":         snap(listener.Complete),
-		"apache-distinct":      snap(listener.Complete, other("127.0.0.2")),
-		"apache-duplicate":     snap(listener.Complete),
-		"apache-unknown":       snap(listener.Partial, hidden),
-		"apache-dual":          snap(listener.Complete, other("127.0.0.1")),
-		"apache-include":       snap(listener.Complete),
+		"apache-foreign":       complete(other("127.0.0.1")),
+		"apache-self":          complete(xampp(SelectedRef)),
+		"apache-other-install": complete(xampp(otherRef)),
+		"apache-clear":         complete(),
+		"apache-distinct":      complete(other("127.0.0.2")),
+		"apache-duplicate":     complete(),
+		"apache-unknown":       {Completeness: listener.Partial, Reasons: []listener.Reason{listener.ReasonPermission}, Listeners: []listener.Observed{hidden}},
+		"apache-dual":          complete(other("127.0.0.1")),
+		"apache-include":       complete(),
 	}
 }
 

@@ -13,7 +13,7 @@
 | 8 | Links, whitespace, private-content and secret scan | PASS |
 | 9 | Owner review | Direction accepted 2026-12-24, with the clauses listed in `decision-log.md` still proposed |
 
-## Implementation (only 20 and 21 belong to T01; the rest NOT STARTED)
+## Implementation (only 20 and 21 belong to T01, both PASS locally; the rest NOT STARTED)
 | # | Check | Requirements |
 |---|---|---|
 | 20 | Zero input, snapshot and configuration each exit 3; a hidden owner on an unrelated port changes nothing; missing identities and unlisted enum values stay unknown | N01–N08 |

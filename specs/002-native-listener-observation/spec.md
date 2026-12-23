@@ -1,6 +1,6 @@
 # Spec 002 — Native listener observation (B1)
 
-Status: **DIRECTION ACCEPTED** by the owner on 2026-12-24; only task T01 (N01–N08) is authorized. Everything else is a proposal, and accepting T01 does not accept B1. Revision: r2 (2026-12-24).
+Status: **DIRECTION ACCEPTED** by the owner on 2026-12-24; only task T01 (N01–N08) is authorized; it is implemented and awaits owner review. Everything else is a proposal, and accepting T01 does not accept B1. Revision: r2 (2026-12-24).
 
 ## 1. Problem and purpose
 B0 proves the rules on embedded data. A real user has a real installation. B1 lets them point Xamend at **one XAMPP folder they choose** and get the same kind of answer from read-only observations of that folder's Apache configuration and of the computer's TCP listeners.

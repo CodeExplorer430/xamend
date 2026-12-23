@@ -35,7 +35,18 @@ const (
 	IssueSyntax            IssueKind = "syntax"
 	IssueLimit             IssueKind = "limit"
 	IssueNoListen          IssueKind = "no-listen"
+	IssueNotAcquired       IssueKind = "not-acquired" // no configuration was parsed
+	IssueMalformed         IssueKind = "malformed"    // contradictory Config, see Coverage
 )
+
+func (k IssueKind) listed() bool {
+	switch k {
+	case IssueInclude, IssueDefine, IssueVariable, IssueSection, IssueUnsupportedListen, IssueSyntax,
+		IssueLimit, IssueNoListen, IssueNotAcquired, IssueMalformed:
+		return true
+	}
+	return false
+}
 
 // Issue carries a kind and a line number only, never raw text.
 type Issue struct {
@@ -49,19 +60,55 @@ type Listen struct {
 	Line     int
 }
 
-// Config is the modeled result. Any Issue means coverage is incomplete.
+// Config is the modeled result. State is what the parser declares and Issues
+// are its reasons; Coverage says what that is worth.
 type Config struct {
+	State   listener.Completeness
 	Listens []Listen
 	Issues  []Issue
 }
 
+// Coverage validates the configuration and returns its effective state with
+// the issues behind it. Rules must use this and never read State directly.
+func (c Config) Coverage() (listener.Completeness, []Issue) {
+	wellFormed := c.State != listener.Complete || len(c.Listens) > 0
+	var issues []Issue
+	for _, i := range c.Issues {
+		if !i.Kind.listed() {
+			wellFormed = false // its text is not trusted, so it is not passed on
+			continue
+		}
+		issues = append(issues, i)
+	}
+	for _, l := range c.Listens {
+		wellFormed = wellFormed && l.Endpoint.Port() != 0
+	}
+	state := listener.Effective(c.State, len(c.Issues), len(c.Listens), wellFormed)
+	switch state {
+	case listener.CompletenessUnknown:
+		issues = append(issues, Issue{IssueNotAcquired, 0})
+	case listener.Invalid:
+		issues = append(issues, Issue{IssueMalformed, 0})
+	}
+	return state, issues
+}
+
 // Parse never panics and never returns an error; problems become Issues.
 func Parse(text string, lim Limits) Config {
-	var cfg Config
 	if len(text) > lim.MaxBytes {
-		cfg.Issues = append(cfg.Issues, Issue{IssueLimit, 0})
-		return cfg
+		return Config{State: listener.Unavailable, Issues: []Issue{{IssueLimit, 0}}}
 	}
+	// Set here, so that no return path inside parse can forget it.
+	cfg := parse(text, lim)
+	cfg.State = listener.Partial
+	if len(cfg.Issues) == 0 {
+		cfg.State = listener.Complete
+	}
+	return cfg
+}
+
+func parse(text string, lim Limits) Config {
+	var cfg Config
 	directives := 0
 	for i, line := range strings.Split(text, "\n") {
 		n := i + 1

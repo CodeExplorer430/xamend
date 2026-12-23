@@ -18,7 +18,7 @@ Residual risks: simplified grammar may be mistaken for Apache's; fixture realism
 
 # Revision for B1 (spec 002)
 
-Scope: `doctor --root <dir>`, reading one chosen folder and the listener table as the current user. That command does not exist yet, and no host access is authorized. Only the row "Failed observation" belongs to the authorized task T01; every other row is a plan. New assets: file names and configuration contents, which can name people, clients and hosts; the user's Windows credentials; the running installation.
+Scope: `doctor --root <dir>`, reading one chosen folder and the listener table as the current user. That command does not exist yet, and no host access is authorized. Only the row "Failed observation" is implemented, by spec 002 T01, in the pure model; every other row is a plan. New assets: file names and configuration contents, which can name people, clients and hosts; the user's Windows credentials; the running installation.
 
 | Boundary / input | Threat | Planned control | Test |
 |---|---|---|---|
