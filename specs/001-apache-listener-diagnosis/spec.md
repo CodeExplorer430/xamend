@@ -1,6 +1,6 @@
 # Spec 001 — Apache listener diagnosis (B0 walking skeleton)
 
-Status: **IMPLEMENTED**, corrected after owner review (r2). The owner accepted the direction provisionally; final B0 acceptance is pending.
+Status: **ACCEPTED** by the owner on 2026-12-24 for its synthetic-only scope (r2). Merged as `6f006d1`; see `handoff.md`.
 Owner: project owner (see LICENSE holder). Author: AI-assisted draft. Revision: r2 (2026-12-24).
 
 ## 1. Problem and purpose

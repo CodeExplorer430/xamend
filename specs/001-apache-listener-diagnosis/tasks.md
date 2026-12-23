@@ -20,8 +20,8 @@ Status key: TODO · DONE (implemented, evidence in handoff) · BLOCKED. DONE ≠
 ## Traceability: objective → requirement → task → file/test → evidence → review
 | Objective | Req | Task | Code/Test | Evidence | Review |
 |---|---|---|---|---|---|
-| Diagnose Apache listener contention offline | R02–R07 R11 | T01–T03 | internal/{apacheconf,listener,diagnose} | go test, fixture runs | human B0 review (pending) |
-| Honest, stable contract | R08–R10 | T04 T06 | internal/{report,cli}, golden JSON | binary exit-code tests | pending |
-| Safe, read-only, private | R12–R15 | T03 T05 T06 | boundary + canary + clean-cwd tests | test output | pending |
-| Reproducible, verifiable foundation | R16 | T09 | go.mod, build commands | hash compare, cross-builds | pending |
-| Truthful public materials | R17 R18 | T08 | README, docs/compatibility.md | doc review | pending |
+| Diagnose Apache listener contention offline | R02–R07 R11 | T01–T03 | internal/{apacheconf,listener,diagnose} | go test, fixture runs | accepted 2026-12-24 |
+| Honest, stable contract | R08–R10 | T04 T06 | internal/{report,cli}, golden JSON | binary exit-code tests | accepted 2026-12-24 |
+| Safe, read-only, private | R12–R15 | T03 T05 T06 | boundary + canary + clean-cwd tests | test output | accepted 2026-12-24 |
+| Reproducible, verifiable foundation | R16 | T09 | go.mod, build commands | hash compare, cross-builds | accepted 2026-12-24 |
+| Truthful public materials | R17 R18 | T08 | README, docs/compatibility.md | doc review | accepted 2026-12-24 |

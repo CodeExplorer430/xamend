@@ -22,7 +22,7 @@ Results are recorded in `handoff.md` with exact commands. Status here: PASS / FA
 | 16 | Source files < 500 lines | profile | PASS (production max 234 lines, tests max 409) |
 | 17 | Private-content leak scan, secret scan, whitespace/CR grep (`git diff --check` does not cover untracked files) | R13 R18 | PASS |
 | 18 | Docs ↔ code ↔ tests reconciled | R17 | PASS |
-| 19 | CI workflow executed on hosted runners | R17 | Recorded on the pull request |
+| 19 | CI workflow executed on hosted runners | R17 | PASS (run 51388006812; see `handoff.md`) |
 | 20 | Fresh-session `CLAUDE.md`/`AGENTS.md` load | — | NOT VERIFIED (human) |
 | 21 | Behaviour on a real XAMPP installation (any OS/release) | — | NOT VERIFIED (out of B0) |
 | 22 | Supported toolchain used for local evidence and CI (Go 1.27.5) | R16 | PASS (local); CI see 19 |
