@@ -1,0 +1,16 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-self (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: complete
+Result: clear (exit code 0)
+
+[INFO] XA-APACHE-LISTEN-SELF
+  Summary: The selected installation already appears to hold 127.0.0.1:80.
+  Evidence:
+    - Apache is configured to listen on 127.0.0.1:80 (config line 2)
+    - A listener was observed on 127.0.0.1:80
+    - Owner was attested as the selected installation.
+  What this means: This is not a foreign conflict. It does not show that Apache is healthy.
+  Next step: If Apache seems unresponsive, check that installation's control-panel status and error log.
+
+Nothing was changed: no files, services or settings were modified.

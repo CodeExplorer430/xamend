@@ -1,0 +1,16 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-other-install (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: complete
+Result: findings (exit code 1)
+
+[ERROR] XA-APACHE-LISTEN-OTHER-INSTALL
+  Summary: Another XAMPP installation appears to hold 127.0.0.1:80, which Apache is configured to use.
+  Evidence:
+    - Apache is configured to listen on 127.0.0.1:80 (config line 2)
+    - A listener was observed on 127.0.0.1:80
+    - Owner was attested as a different installation: synthetic-install-other
+  What this means: This is potential contention evidence from a snapshot; it cannot prove why Apache failed to start. Both installations have been left untouched.
+  Next step: Choose which installation should use this endpoint; do not run both on the same port.
+
+Nothing was changed: no files, services or settings were modified.

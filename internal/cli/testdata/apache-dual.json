@@ -1,0 +1,41 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-dual",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "incomplete",
+    "unknowns": [
+      {
+        "code": "dual-stack",
+        "detail": "[::]:80 vs 127.0.0.1:80"
+      }
+    ]
+  },
+  "result": {
+    "exitCode": 3,
+    "status": "incomplete"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-DUALSTACK-UNKNOWN",
+      "severity": "warning",
+      "summary": "Overlap between [::]:80 and 127.0.0.1:80 depends on dual-stack behavior.",
+      "evidence": [
+        "Apache is configured to listen on [::]:80 (config line 2)",
+        "A listener was observed on 127.0.0.1:80",
+        "Whether an IPv6 wildcard also covers IPv4 depends on the operating system."
+      ],
+      "explanation": "Neither a conflict nor an all-clear can be stated.",
+      "nextStep": "Use an explicit address for each IP family in Listen, or verify the behavior on the target system."
+    }
+  ]
+}

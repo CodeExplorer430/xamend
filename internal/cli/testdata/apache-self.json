@@ -1,0 +1,36 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-self",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "complete",
+    "unknowns": []
+  },
+  "result": {
+    "exitCode": 0,
+    "status": "clear"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-LISTEN-SELF",
+      "severity": "info",
+      "summary": "The selected installation already appears to hold 127.0.0.1:80.",
+      "evidence": [
+        "Apache is configured to listen on 127.0.0.1:80 (config line 2)",
+        "A listener was observed on 127.0.0.1:80",
+        "Owner was attested as the selected installation."
+      ],
+      "explanation": "This is not a foreign conflict. It does not show that Apache is healthy.",
+      "nextStep": "If Apache seems unresponsive, check that installation's control-panel status and error log."
+    }
+  ]
+}

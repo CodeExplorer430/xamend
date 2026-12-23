@@ -1,0 +1,55 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-unknown",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "incomplete",
+    "unknowns": [
+      {
+        "code": "owner",
+        "detail": "owner of 127.0.0.1:80 not identified"
+      },
+      {
+        "code": "snapshot-partial",
+        "detail": "listener visibility is limited"
+      }
+    ]
+  },
+  "result": {
+    "exitCode": 3,
+    "status": "incomplete"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-OWNER-UNKNOWN",
+      "severity": "warning",
+      "summary": "A listener on 127.0.0.1:80 overlaps the configured endpoint, but its owner is unknown.",
+      "evidence": [
+        "Apache is configured to listen on 127.0.0.1:80 (config line 2)",
+        "A listener was observed on 127.0.0.1:80",
+        "Owner is hidden or lacks explicit identity evidence; process names and IDs are not accepted as proof."
+      ],
+      "explanation": "No attribution is made, so the owner is neither blamed nor cleared.",
+      "nextStep": "Identify the owner with permissions you legitimately have, or ask a lab administrator, before changing anything."
+    },
+    {
+      "code": "XA-APACHE-SNAPSHOT-INCOMPLETE",
+      "severity": "warning",
+      "summary": "Listener visibility is limited (partial).",
+      "evidence": [
+        "The snapshot does not cover every listener."
+      ],
+      "explanation": "Some listeners may be invisible, so absence of a conflict cannot be concluded.",
+      "nextStep": "Repeat the check with a complete listener view, or ask a lab administrator to confirm."
+    }
+  ]
+}

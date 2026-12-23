@@ -1,0 +1,57 @@
+name: validate
+
+# Read-only token, no secrets, no privileged trigger, nothing is published.
+# Runs once per pull request revision. Pushes do not trigger it, so the same
+# candidate is not validated twice.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # actions/setup-go v7.1.0
+      # Trusted compiler, pinned here on purpose: go.mod only states the
+      # language minimum, which is older than any supported Go release.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: toolchain
+        run: go version
+      - name: gofmt
+        shell: bash
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test -count=1 ./...
+      - name: race
+        if: runner.os == 'Linux'
+        run: go test -race -count=1 ./...
+      - name: build
+        run: go build -trimpath -o xamend-ci ./cmd/xamend
+        env:
+          CGO_ENABLED: "0"

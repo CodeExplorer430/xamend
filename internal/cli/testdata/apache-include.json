@@ -1,0 +1,39 @@
+{
+  "schema": "xamend.doctor/v1",
+  "simulated": true,
+  "changesMade": false,
+  "scenario": {
+    "id": "apache-include",
+    "source": "embedded-synthetic"
+  },
+  "component": {
+    "name": "apache-http-listener",
+    "label": "Apache HTTP listener",
+    "capability": "b0-synthetic-prototype"
+  },
+  "coverage": {
+    "status": "incomplete",
+    "unknowns": [
+      {
+        "code": "config-include",
+        "detail": "configuration cannot be fully modeled"
+      }
+    ]
+  },
+  "result": {
+    "exitCode": 3,
+    "status": "incomplete"
+  },
+  "findings": [
+    {
+      "code": "XA-APACHE-CONFIG-INCOMPLETE",
+      "severity": "warning",
+      "summary": "The configuration could not be fully modeled.",
+      "evidence": [
+        "Unmodeled constructs: include (config line 3)"
+      ],
+      "explanation": "Includes, variables, conditionals, unsupported forms or invalid syntax prevent a complete answer, so no all-clear is given.",
+      "nextStep": "Review the listed lines manually, or supply a flattened Listen configuration."
+    }
+  ]
+}

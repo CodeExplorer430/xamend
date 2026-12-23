@@ -1,0 +1,27 @@
+Xamend doctor | B0 prototype | SIMULATED DATA
+Scenario: apache-unknown (embedded synthetic; no real system was inspected)
+Component: Apache HTTP listener
+Coverage: incomplete
+Result: incomplete (exit code 3)
+
+[WARN] XA-APACHE-OWNER-UNKNOWN
+  Summary: A listener on 127.0.0.1:80 overlaps the configured endpoint, but its owner is unknown.
+  Evidence:
+    - Apache is configured to listen on 127.0.0.1:80 (config line 2)
+    - A listener was observed on 127.0.0.1:80
+    - Owner is hidden or lacks explicit identity evidence; process names and IDs are not accepted as proof.
+  What this means: No attribution is made, so the owner is neither blamed nor cleared.
+  Next step: Identify the owner with permissions you legitimately have, or ask a lab administrator, before changing anything.
+
+[WARN] XA-APACHE-SNAPSHOT-INCOMPLETE
+  Summary: Listener visibility is limited (partial).
+  Evidence:
+    - The snapshot does not cover every listener.
+  What this means: Some listeners may be invisible, so absence of a conflict cannot be concluded.
+  Next step: Repeat the check with a complete listener view, or ask a lab administrator to confirm.
+
+Still unknown:
+  - owner: owner of 127.0.0.1:80 not identified
+  - snapshot-partial: listener visibility is limited
+
+Nothing was changed: no files, services or settings were modified.
