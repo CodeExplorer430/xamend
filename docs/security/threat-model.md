@@ -28,10 +28,10 @@ Scope: `doctor --root <dir>`, reading one chosen folder and the listener table a
 | Mounts below the root (F-012) | A bind mount or mounted volume leads outside although every name is inside; `os.Root` allows it | Do not cross file-system boundaries; local fixed disks only; compare file identity before and after reading | N27 tests |
 | Volume (F-015) | Huge listener tables, process lists, retries or findings exhaust memory or time, or a cut list looks complete | Fixed bounds; reaching one is `truncated` and incomplete | N28 tests |
 | Configuration text | Endless or huge includes; hidden `Listen` | Whole-run limits, cycle check, relevant unresolved sections are incomplete | NAT-012, 013 |
-| Listener table and processes | Reused PID, renamed program, look-alike path | File identity, start time read twice, all holders must agree | NAT-009, 016 |
+| Listener table and processes | Reused PID, renamed program, look-alike path | File identity, start time read twice, every holder accounted for and in agreement, otherwise unknown (N24, U15) | NAT-009, 016 |
 | System call buffers | Out-of-bounds read from a wrong length | Pure decoder with length checks, fuzzing, one reviewed `unsafe` file | T06 tests |
 | Windows DLL loading | Planted `iphlpapi.dll` | System directory only | review, native test |
-| Failed observation | Early return, malformed entry or missing identity looks like a clean or wrong result | Zero value is Unknown; explicit, validated completeness only; missing identity stays unknown | NAT-017 |
+| Failed observation | Early return, malformed entry, or missing, malformed or ambiguous identity looks like a clean or wrong result | Zero value is Unknown; explicit, validated completeness only; an identity that is not well formed stays unknown. Checking the form proves no trust and removes no secret | NAT-017, identity tests |
 | Report | Path, user, program, secret or raw line shown | No field exists for them; system error text discarded | NAT-018 |
 | Pressure to run as administrator | More rights than needed | No elevation; hidden owners stay Unknown | NAT-010 |
 | Test harness and vendor files | Tampered download, installer side effects, misuse by outsiders | Reviewed digests (a digest calculated here proves identity, not vendor origin), disposable machines, manual start from `main`, no secrets, no self-hosted runner | T09 review |

@@ -46,7 +46,7 @@ Step 4 limits what Xamend learns: programs on unrelated ports are never looked a
 | Same file as the root's Apache program | `AttestXAMPP`, ref = selected | LISTEN-SELF |
 | Apache position in another recognized layout | `AttestXAMPP`, ref = `other` | LISTEN-OTHER-INSTALL |
 | Readable program outside the root, not such a layout | `AttestOtherService`, fixed label | LISTEN-FOREIGN |
-| Not readable, changed, conflicting, or another program inside the root | none | OWNER-UNKNOWN |
+| Not readable, changed, conflicting, not all holders accounted for, or another program inside the root | none | OWNER-UNKNOWN |
 
 `DUALSTACK-UNKNOWN`, `NO-OVERLAP` and the rest stay as they are. The wording "Complete simulated snapshot" becomes provenance-aware.
 
@@ -57,8 +57,8 @@ Step 4 limits what Xamend learns: programs on unrelated ports are never looked a
 | Exit codes | none |
 | JSON v1, finding codes | none |
 | `docs/parser-grammar.md` | adds a native section; fixture grammar unchanged |
-| ADR-0001 | language minimum, if the owner accepts ADR-0006 |
-| ADR-0002 | partly replaced by ADR-0005 |
+| ADR-0001 | Go 1.26 minimum accepted for T03, unchanged through T02 |
+| ADR-0002 | remains fully in force. Live access requires a separate approved superseding decision |
 | Import allowlist test | three new rows |
 
 ## Test strategy
@@ -82,14 +82,14 @@ T01 states ──┬─> T02 report v2 ─────────────�
              └─> T06 Windows provider ────────┘             │                                          └─> T09 L3 workflow ─> T10
                                               (T04) ────────┘                                              T11 reconcile, last
 ```
-In words: T02, T03, T05 and T06 need T01. T04 needs T03. T07 needs T02 to T06. T08 needs T07, T09 needs T08, T10 needs T08 and T09, T11 is last. No cycles.
+In words: T02, T03, T05 and T06 need T01. T04 needs T03. T07 needs T02 to T06. T08 needs T07, T09 belongs to Spec 003 and needs T08, T10 needs T08 and T09, T11 is last. No cycles.
 
 ## Risks
 | ID | Risk | Likelihood / impact | Response |
 |---|---|---|---|
 | K1 | False all-clear from a missing observation | Medium / high | ADR-0005 first, before any provider exists |
 | K2 | Stock configurations stay incomplete because of conditionals (U10) | High / medium | Known findings are kept; measure in the lab before writing a condition evaluator |
-| K3 | Linux answers are mostly "owner unknown" | High / medium | State it plainly; no elevation. Windows gives more value first |
+| K3 | Linux answers are mostly "owner unknown", possibly always for a normal user (U15) | High / medium | Settle U15 before writing T05. State it plainly; no elevation. Windows gives more value first |
 | K4 | Memory-unsafe or wrong Win32 binding | Medium / high | One file, pure decoder, fuzzing, native tests, second review |
 | K5 | Path escape or a network path that sends credentials | Medium / high | Reject by form before access, `os.Root`, junction tests |
 | K6 | Private data in output | Medium / high | No field exists for it; canary tests |

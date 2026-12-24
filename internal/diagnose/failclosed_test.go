@@ -97,11 +97,17 @@ func FuzzRunFailsClosed(f *testing.F) {
 	f.Add("Listen [::]:80\nListen 0", uint8(2), []byte{2, 2, 1}, []byte{1, 1, 5}, false)
 	f.Add("Listen 127.0.0.1:80\nListen 127.0.0.1:80", uint8(0), []byte{0}, []byte{6}, true)
 	f.Add("", uint8(200), []byte{200}, []byte{}, false)
+	f.Add("Listen 80", uint8(1), []byte{}, []byte{8, 9, 10, 11, 1}, true)
+	mixedInstall, mixedService := xampp("127.0.0.1", 80, selected), foreign("127.0.0.1", 80)
+	mixedInstall.Owner.Attestation.Label, mixedService.Owner.Attestation.InstallRef = "svc", selected
+	paddedLabel := foreign("127.0.0.1", 80)
+	paddedLabel.Owner.Attestation.Label = " svc"
 	pool := []listener.Observed{
 		foreign("127.0.0.2", 80), foreign("127.0.0.1", 80), foreign("::", 80), xampp("127.0.0.1", 80, selected),
 		xampp("0.0.0.0", 80, "inst-b"), xampp("127.0.0.1", 80, ""), {}, {Endpoint: ep("", 80)},
+		xampp("127.0.0.1", 80, selected+" "), mixedInstall, mixedService, paddedLabel,
 	}
-	const firstBad = 6
+	const firstBad, firstMalformedOwner = 6, 8
 	f.Fuzz(func(t *testing.T, conf string, state uint8, reasons, entries []byte, withRef bool) {
 		if len(entries) > 32 || len(reasons) > 32 || len(conf) > 1<<12 {
 			return
@@ -114,10 +120,16 @@ func FuzzRunFailsClosed(f *testing.F) {
 			in.Snapshot.Reasons = append(in.Snapshot.Reasons, listener.Reason(r))
 		}
 		bad := false
+		var anonymous []listener.Observed // the same, without the malformed identities
 		for _, e := range entries {
 			i := int(e) % len(pool)
-			bad = bad || i >= firstBad
-			in.Snapshot.Listeners = append(in.Snapshot.Listeners, pool[i])
+			bad = bad || (i >= firstBad && i < firstMalformedOwner)
+			o := pool[i]
+			in.Snapshot.Listeners = append(in.Snapshot.Listeners, o)
+			if i >= firstMalformedOwner {
+				o.Owner = listener.Owner{}
+			}
+			anonymous = append(anonymous, o)
 		}
 		r := Run(in)
 
@@ -131,6 +143,20 @@ func FuzzRunFailsClosed(f *testing.F) {
 		}
 		if !withRef && count(r, ListenOtherInstall)+count(r, ListenSelf) != 0 {
 			t.Fatalf("installation named without a selected identity: %v", codes(r))
+		}
+
+		// A malformed identity is worth exactly as much as none.
+		without := in
+		without.Snapshot.Listeners = anonymous
+		if got := Run(without); !reflect.DeepEqual(got, r) {
+			t.Fatalf("malformed identity used as evidence:\n%+v\n%+v", r, got)
+		}
+		if !withRef {
+			blank := in
+			blank.SelectedRef = " "
+			if got := Run(blank); !reflect.DeepEqual(got, r) {
+				t.Fatalf("blank selected reference used as evidence:\n%+v\n%+v", r, got)
+			}
 		}
 
 		// Order carries no meaning.

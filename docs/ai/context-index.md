@@ -12,7 +12,7 @@ Load progressively: AGENTS.md → this index → only what the task needs.
 | Parser limits and grammar | `docs/parser-grammar.md` |
 | What is verified where | `docs/compatibility.md` |
 | Latest evidence and open items | `specs/001-apache-listener-diagnosis/handoff.md` |
-| B1 (direction accepted; only T01 authorized) | `specs/002-native-listener-observation/spec.md`, then its `plan.md`; ADR-0005 to 0007 |
+| B1 (direction accepted; only T01 authorized) | `specs/002-native-listener-observation/spec.md`, then its `plan.md`; open defects in its `tasks.md`, evidence in its `handoff.md`; ADR-0005 to 0007 |
 | Entry point / types | `cmd/xamend/main.go`, `internal/cli/`, `internal/diagnose/` |
 
 Verify instruction loading in a fresh Claude Code session: start `claude` in the repo root, run `/memory`, and confirm `CLAUDE.md` and the imported `AGENTS.md` are listed. Markdown does not enforce rules; tests and CI do.

@@ -37,7 +37,7 @@ Student (reads text), maintainer (reads text/JSON), future GUI/adapter (consumes
 | R17 | Public materials: README with captured example and limits, compatibility matrix with unverified-by-default states, SECURITY.md, contribution guide, issue template, least-privilege CI workflow. | P1 |
 | R18 | Independence/legal: existing MIT license preserved; no implied Apache Friends endorsement; no vendor software, logos, configs or logs. | P0 |
 
-**Amendment, 2026-12-24 (spec 002 T01, ADR-0005).** The text above is the accepted B0 wording. R04's completeness gains two states: *unknown*, which is the zero value, and *invalid*; every state except *complete* needs a reason. R03's configuration carries the same state. Missing installation identity gives an unknown owner. Fixture results, output, finding codes and exit codes do not change.
+**Amendment, 2026-12-24 (spec 002 T01, ADR-0005).** The text above is the accepted B0 wording. R04's completeness gains two states: *unknown*, which is the zero value, and *invalid*; every state except *complete* needs a reason. R03's configuration carries the same state. A missing, malformed or ambiguous identity gives an unknown owner. Fixture results, output, finding codes and exit codes do not change.
 
 ## 5. Fixtures (synthetic scenarios → expected result)
 | ID | Config `Listen` | Snapshot | Expected | Exit |

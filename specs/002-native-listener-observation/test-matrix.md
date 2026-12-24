@@ -47,10 +47,10 @@ Environment is L1, L2, L3 as given; the harness owns every listener unless state
 | NAT-011 unreadable configuration | Caller is not root or administrator | L1 L2 | Read permission removed from an include, then from the main file | Harness reads the permission back | CONFIG-INCOMPLETE, reason `permission`; findings from readable files kept | 3 |
 | NAT-012 missing include | Include target absent | L1 L2 | `Include` to an absent file; the same with `IncludeOptional` | Harness checked its absence | CONFIG-INCOMPLETE, `not-found`; the optional variant gives no issue | 3; optional 0 |
 | NAT-013 recursive includes | Files include each other | L1 L2 | Self-include, a loop of two, and depth 9 | Harness built it | CONFIG-INCOMPLETE, `include-cycle` or `limit`; ends within the time limit; known `Listen` kept | 3 |
-| NAT-014 IPv4/IPv6 ambiguity | IPv6 loopback available, else BLOCKED | L1 L2 | Configured `127.0.0.1:P`; observed `[::]:P`, once dual-stack and once IPv6-only | Harness set the socket option | DUALSTACK-UNKNOWN in both cases | 3 |
+| NAT-014 IPv4/IPv6 ambiguity | Synthetic listener data only | L1 | Configured `127.0.0.1:P`; observed `[::]:P`, once dual-stack and once IPv6-only | Script both underlying modes with identical observable metadata | DUALSTACK-UNKNOWN in both cases | 3 |
 | NAT-015 link escape | OS lets the harness create links | L1 L2 | Symlink, and on Windows a junction, from T to a canary file outside; also `..` and an absolute include | Canary has a unique string and a `Listen` on another port | CONFIG-INCOMPLETE, `include-outside-root`; canary text and port absent | 3 |
 | NAT-016 identity change | Provider can be paused by the test between reads | L1 L2 | L1: scripted sequence of observations with a reused PID. L2: listener restarted during the pause | Harness has both start times | OWNER-UNKNOWN or `changed`; never the earlier owner | 3 |
-| NAT-017 failed acquisition | None | L1 | Zero input, zero snapshot, zero configuration, port 0, out-of-range state, failure of one family, failure of both, short and oversized buffers | Constructed values | SNAPSHOT-INCOMPLETE or CONFIG-INCOMPLETE; valid observations kept | 3 |
+| NAT-017 failed acquisition | None | L1 | Zero input, zero snapshot, zero configuration, port 0, out-of-range state, failure of one family, failure of both, short and oversized buffers | Constructed values | SNAPSHOT-INCOMPLETE or CONFIG-INCOMPLETE; valid observations kept. One family failed: partial; both failed with nothing usable: unavailable | 3 |
 | NAT-018 redaction | Canaries in the folder name, user-like name, program name, arguments, environment, comments, `Define` values, include names | L1 L2 | One tree with all canaries, run for exits 0, 1, 2 and 3, text and JSON | List of canaries | None appears on standard output or error; every JSON key and enum is on the allowlist | as the case |
 | NAT-019 immutability | None | L2 L3 | RO check around NAT-001, 006, 008 and 011; file-system watch on Linux | Hashes taken by the harness | As the wrapped case; RO check identical | as the case |
 | NAT-020 determinism | Same observations | L1 L2 | L1: shuffled listener, process and directory order. L2: two runs without a change between | Byte comparison | Identical bytes | as the case |
@@ -73,7 +73,7 @@ Applicability: W Windows, U Ubuntu 24.04, M macOS (only after its ADR). "RO" mea
 | NAT-011 | Permission change inside T | RO | Permission listing | C after restoring permissions | W U M |
 | NAT-012 | Create T | RO | — | C | W U M |
 | NAT-013 | Create T | RO | Duration | C | W U M |
-| NAT-014 | One loopback-only IPv6 listener; the wildcard form only on a disposable machine | RO | Socket option used | C | W U M |
+| NAT-014 | Synthetic snapshots only | no host access | Both modeled modes | none needed | all, L1 only |
 | NAT-015 | T, links, one canary file outside T | RO; canary access time unchanged where the OS records it | Link type | C, links before targets | W (junction and symlink) U M (symlink) |
 | NAT-016 | T, listener restarted | RO | Both start times | C | W U M |
 | NAT-017 | None | no host access | — | none needed | all, L1 only |
@@ -81,7 +81,9 @@ Applicability: W Windows, U Ubuntu 24.04, M macOS (only after its ADR). "RO" mea
 | NAT-019 | As the wrapped case | RO | Both hash lists | C | W U M |
 | NAT-020 | As the wrapped case | RO | Both outputs | C | W U M |
 
-NAT-014 needs a wildcard listener, which is reachable from the network. It therefore runs only on a hosted runner or in an isolated virtual machine or container.
+NAT-006, 008 and 009 expect an identified owner. At L2 and above that depends on U15: if a normal user cannot account for every holder of a socket, the honest result is OWNER-UNKNOWN, exit 3. The expected value is fixed after U15 is settled and before the test is written.
+
+NAT-014 tests the classification rule only. A wildcard bind violates the loopback-only harness policy, and a hosted runner is no exception. Native wildcard behavior remains unverified pending a separately reviewed isolated lab design.
 
 ## Extra L1 cases
 Path forms (relative, `\\server\share`, `\\?\`, drive-relative, trailing dots, `NUL`), `--root` with `--fixture`, `ServerRoot` pointing elsewhere (an unpacked ZIP that was moved), section bodies with and without a relevant directive, `Define` expansion, joined lines, each limit at its value and one beyond, fuzzing of both decoders and of the include resolver.

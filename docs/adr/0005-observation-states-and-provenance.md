@@ -12,7 +12,7 @@ Status: **Accepted** for the numbered decision (owner, 2026-12-24) · Items unde
 4. Reasons are a closed list of codes. System error text is never stored in an observation.
 5. A malformed or contradictory observation turns the snapshot `Invalid`; it is not skipped silently. Valid entries beside it are kept.
 6. Endpoint coverage and owner visibility are separate facts.
-7. Without the identity of the selected installation, a XAMPP listener is *unknown*, not "another installation". Ownership by another service does not need that identity and is kept.
+7. Without the identity of the selected installation, a XAMPP listener is *unknown*, not "another installation". Ownership by another service does not need that identity and is kept. A malformed identity, or an attestation that names both an installation and a service, counts as no identity (spec 002 N07).
 
 ## Still proposed
 - Provenance (`fixture` or `native`) becomes part of the input to the report, set by the acquisition path; its zero value is refused as an internal error, exit 4. This belongs to the reporting task (T02).

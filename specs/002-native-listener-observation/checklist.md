@@ -1,6 +1,6 @@
 # Checklist — spec 002
 
-## Design package (this phase)
+## Design-only baseline (before T01 code)
 | # | Check | Status |
 |---|---|---|
 | 1 | F-009, F-010, F-011 reproduced against the merged code | PASS |
@@ -13,11 +13,12 @@
 | 8 | Links, whitespace, private-content and secret scan | PASS |
 | 9 | Owner review | Direction accepted 2026-12-24, with the clauses listed in `decision-log.md` still proposed |
 
-## Implementation (only 20 and 21 belong to T01, both PASS locally; the rest NOT STARTED)
+## Implementation (only 20, 21 and 33 belong to T01, all PASS locally; the rest NOT STARTED)
 | # | Check | Requirements |
 |---|---|---|
 | 20 | Zero input, snapshot and configuration each exit 3; a hidden owner on an unrelated port changes nothing; missing identities and unlisted enum values stay unknown | N01–N08 |
 | 21 | Fixture output byte-identical to the current goldens | N31 |
+| 33 | Malformed, padded, blank and mixed identities give an unknown owner, leave no text in the result and hide no other conflict | N07 |
 | 22 | Path-form table, link and junction escapes | N10–N13 |
 | 23 | Include, limit, cycle, section and change tests; 90 s fuzz per decoder and resolver | N14–N20 N26 |
 | 24 | Owner matrix on Linux and Windows, as a normal user | N21–N25 |

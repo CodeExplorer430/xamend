@@ -56,6 +56,60 @@ func TestClassifyWithoutAnIdentity(t *testing.T) {
 	}
 }
 
+// The accepted shape of generated references and synthetic labels. Nothing is
+// trimmed or repaired: text of another shape is no identity.
+func TestIdentityShape(t *testing.T) {
+	cases := []struct {
+		text       string
+		ref, label bool // accepted as installation reference, as service label
+	}{
+		{"a", true, true},
+		{"azAZ09-_.", true, true},
+		{"web server A", false, true},
+		{"", false, false},
+		{" ", false, false},
+		{" svc", false, false},
+		{"svc ", false, false},
+		{"a\tb", false, false},
+		{"a\nb", false, false},
+		{"a\x00b", false, false},
+		{"a\x1b[31mb", false, false},
+		{"a\u00a0b", false, false},
+		{"\u0430pache", false, false}, // Cyrillic lookalike
+		{"a\xffb", false, false},
+		{"/opt/a", false, false},
+		{`C:\a`, false, false},
+		{"a@b", false, false},
+		{"a[b", false, false},
+		{"a`b", false, false},
+		{"a{b", false, false},
+		{"a:b", false, false},
+	}
+	class := func(ok bool, c OwnerClass) OwnerClass {
+		if ok {
+			return c
+		}
+		return OwnerUnknown
+	}
+	for _, c := range cases {
+		x := Owner{Attestation: &Attestation{Kind: AttestXAMPP, InstallRef: c.text}}
+		if got, want := x.Classify(c.text), class(c.ref, OwnerSelected); got != want {
+			t.Errorf("%q on both sides: got %v, want %v", c.text, got, want)
+		}
+		if got, want := x.Classify("inst-a"), class(c.ref, OwnerOtherInstall); got != want {
+			t.Errorf("%q attested: got %v, want %v", c.text, got, want)
+		}
+		o := Owner{Attestation: &Attestation{Kind: AttestXAMPP, InstallRef: "inst-a"}}
+		if got, want := o.Classify(c.text), class(c.ref, OwnerOtherInstall); got != want {
+			t.Errorf("%q selected: got %v, want %v", c.text, got, want)
+		}
+		s := Owner{Attestation: &Attestation{Kind: AttestOtherService, Label: c.text}}
+		if got, want := s.Classify("inst-a"), class(c.label, OwnerForeign); got != want {
+			t.Errorf("%q as label: got %v, want %v", c.text, got, want)
+		}
+	}
+}
+
 func obs(t *testing.T, addr string, port uint16) Observed {
 	return Observed{Endpoint: ep(t, addr, port)}
 }

@@ -24,6 +24,10 @@
 | E18 | Contradictory evidence is `Invalid`, not repaired | Guessing which half is right could hide a gap | In T01 |
 | E19 | Reasons are not shown in v1 | Fixture output must stay byte-identical; v2 will show them (T02) | In T01 |
 | E21 | An observed entry without an address is malformed; before, it was a dual-stack question | It carries no evidence about either IP family | In T01 |
+| E22 | Installation references are opaque ASCII tokens; synthetic service labels may also contain inner spaces. Any other shape, or both fields at once, is no identity. Nothing is trimmed | Trimming could make two different or empty values equal. A shape check is neither trust nor redaction, and is no rule for real paths | Owner instruction for the correction; in T01 |
+| E23 | A malformed identity affects only listeners that overlap; coverage stays complete | N06: owner and endpoint evidence are separate facts | In T01 |
+| E24 | NAT-014 is synthetic (L1) only; native wildcard behaviour is an open gap | A wildcard listener breaks the loopback-only rule, also on a hosted runner | Owner instruction for the correction |
+| E25 | N24 requires every holder of a socket to be accounted for; whether a normal user can show that is U15 | "All visible holders agree" would claim more than was seen | Requirement clarified; U15 **open** |
 | E20 | A digest computed here proves which file was used, not that the vendor made it | Owner, 2026-12-24 | **Accepted**; see `test-infrastructure.md` §2 |
 
 ## Draft clauses that went beyond the owner's decisions
@@ -33,6 +37,9 @@ Found while reconciling the draft with the instruction that authorized T01. They
 3. ADR-0006 names specific system calls. Only the strategy and the future Go baseline are accepted.
 4. ADR-0007 lists exact v2 fields. Only the direction is accepted.
 5. E5 to E9 and E11 to E14 are choices for later tasks.
+
+## Corrective review of T01
+Of the 25 documents in the pull request, every added or changed line was read again. Corrected: the Apache directory within the root (N14), failure of both address families (N21), holders of a socket (N24), ADR-0001 and ADR-0002 in the plan's impact table, NAT-014 levels, the tasks that own the provider cases of NAT-017, N28 for T07, the requirement range of F-010, and identity wording in ADR-0005, spec 001 and the threat model. Open findings moved to a ledger in `tasks.md`. No proposal became a decision.
 
 ## Cross-artifact analysis
 Checked spec ↔ plan ↔ tasks ↔ matrix ↔ ADRs ↔ threat model ↔ spec 001:

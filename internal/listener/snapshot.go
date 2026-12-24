@@ -39,6 +39,23 @@ func (c OwnerClass) String() string {
 	return name(uint8(c), "unknown", "unknown", "selected", "other-install", "foreign")
 }
 
+// identityText checks opaque references and the existing synthetic labels.
+// Never trim identifiers into equality. This is shape validation, not redaction.
+func identityText(s string, spaces bool) bool {
+	if len(s) == 0 || s[0] == ' ' || s[len(s)-1] == ' ' {
+		return false
+	}
+	for _, c := range s {
+		switch {
+		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z', c >= '0' && c <= '9':
+		case c == '-' || c == '_' || c == '.', spaces && c == ' ':
+		default:
+			return false
+		}
+	}
+	return true
+}
+
 // Classify derives identity from attestation alone. "Another installation" is a
 // comparison, so it needs both identities; a foreign service needs neither.
 func (o Owner) Classify(selectedRef string) OwnerClass {
@@ -49,7 +66,7 @@ func (o Owner) Classify(selectedRef string) OwnerClass {
 	switch a.Kind {
 	case AttestXAMPP:
 		switch {
-		case a.InstallRef == "" || selectedRef == "":
+		case a.Label != "" || !identityText(a.InstallRef, false) || !identityText(selectedRef, false):
 			return OwnerUnknown
 		case a.InstallRef == selectedRef:
 			return OwnerSelected
@@ -57,7 +74,7 @@ func (o Owner) Classify(selectedRef string) OwnerClass {
 			return OwnerOtherInstall
 		}
 	case AttestOtherService:
-		if a.Label == "" {
+		if a.InstallRef != "" || !identityText(a.Label, true) {
 			return OwnerUnknown
 		}
 		return OwnerForeign
