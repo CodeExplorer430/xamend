@@ -1,6 +1,6 @@
 # ADR-0003 Ownership requires explicit attestation
 
-Status: Accepted for B0 candidate (owner review pending) · Date: 2026-12-23
+Status: Accepted (owner accepted B0 on 2026-12-24) · Date: 2026-12-23
 
 ## Context
 A listener on port 80 could be another web server, another XAMPP copy or the selected Apache. Process names and PIDs are spoofable, reused or invisible without privileges.

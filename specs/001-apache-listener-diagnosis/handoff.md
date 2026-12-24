@@ -1,11 +1,22 @@
-# Handoff — spec 001 (B0 foundation, corrected candidate)
+# Handoff — spec 001 (B0 foundation, accepted)
 
-**Status: corrected after owner review, awaiting owner acceptance.** Local evidence below is complete. Hosted results are not claimed here: they belong to the commit they ran on, so they are recorded on the pull request.
+**Status: accepted by the owner on 2026-12-24 for its synthetic-only scope, and merged.** The rest of this file describes the candidate as reviewed. Hosted results belong to the commit they ran on, so they are recorded on the pull request.
 
 ## Identity
 - Base: `2194944fe87fedd11a23ad687352abafc0d22a5a` (`main`). Branch: `spec/001-apache-listener-diagnosis`.
 - The candidate is the commit that contains this file. Its commit and tree IDs are on the pull request; a file cannot state its own hash.
 - Toolchain: Go 1.27.5 linux/amd64 (official archive, published SHA-256 checked), `GOTOOLCHAIN=local`, gcc 13.3.0 for `-race`. Language minimum `go 1.22`. No external modules, no `go.sum`.
+
+## Final identity (recorded after the merge)
+| Item | Value |
+|---|---|
+| Reviewed commit | `87bf13af329b85fa1ea16a2a6e69911f4b7877b7` |
+| Pull request | https://github.com/CodeExplorer430/xamend/pull/1, squash-merged |
+| Commit on `main` | `6f006d131be65263ee093f01362e12bb16a164f1`, parent `2194944fe87fedd11a23ad687352abafc0d22a5a` |
+| Tree, identical for both commits | `ac579caa2c210b6e9d1fd262c5656ed0684fa78e` |
+| Hosted validation | `validate` run 51388006812, attempt 2, success on Linux/amd64, Windows Server/amd64 and macOS/arm64 |
+
+The run tested the reviewed commit. It covers `main` because the trees are identical; `validate` did not run again after the merge (D13). After the merge, format, vet, tests and build passed locally on `main`.
 
 ## Corrective review
 | Finding | Resolution |
@@ -60,4 +71,4 @@ Defects the review exposed, each reproduced by a failing test and then fixed:
 `tasks.md` maps requirement → task → test; `checklist.md` lists acceptance checks; decisions D1–D19 are in `decision-log.md`.
 
 ## Next decision
-Owner accepts or rejects B0 after reviewing the pull request and its hosted run. Merging and any B1 work each need separate approval.
+B0 is closed. B1 planning is in `specs/002-native-listener-observation/`; implementing it needs separate approval.

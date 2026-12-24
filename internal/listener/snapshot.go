@@ -1,16 +1,5 @@
 package listener
 
-// Completeness says how much of the host listener table the snapshot covers.
-type Completeness uint8
-
-const (
-	Complete Completeness = iota
-	Partial
-	Unavailable
-)
-
-func (c Completeness) String() string { return [...]string{"complete", "partial", "unavailable"}[c] }
-
 // AttestKind is the explicit evidence behind an owner identity.
 type AttestKind uint8
 
@@ -47,10 +36,28 @@ const (
 )
 
 func (c OwnerClass) String() string {
-	return [...]string{"unknown", "selected", "other-install", "foreign"}[c]
+	return name(uint8(c), "unknown", "unknown", "selected", "other-install", "foreign")
 }
 
-// Classify derives identity from attestation alone.
+// identityText checks opaque references and the existing synthetic labels.
+// Never trim identifiers into equality. This is shape validation, not redaction.
+func identityText(s string, spaces bool) bool {
+	if len(s) == 0 || s[0] == ' ' || s[len(s)-1] == ' ' {
+		return false
+	}
+	for _, c := range s {
+		switch {
+		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z', c >= '0' && c <= '9':
+		case c == '-' || c == '_' || c == '.', spaces && c == ' ':
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+// Classify derives identity from attestation alone. "Another installation" is a
+// comparison, so it needs both identities; a foreign service needs neither.
 func (o Owner) Classify(selectedRef string) OwnerClass {
 	a := o.Attestation
 	if o.Hidden || a == nil {
@@ -59,7 +66,7 @@ func (o Owner) Classify(selectedRef string) OwnerClass {
 	switch a.Kind {
 	case AttestXAMPP:
 		switch {
-		case a.InstallRef == "":
+		case a.Label != "" || !identityText(a.InstallRef, false) || !identityText(selectedRef, false):
 			return OwnerUnknown
 		case a.InstallRef == selectedRef:
 			return OwnerSelected
@@ -67,7 +74,7 @@ func (o Owner) Classify(selectedRef string) OwnerClass {
 			return OwnerOtherInstall
 		}
 	case AttestOtherService:
-		if a.Label == "" {
+		if a.InstallRef != "" || !identityText(a.Label, true) {
 			return OwnerUnknown
 		}
 		return OwnerForeign
@@ -81,8 +88,14 @@ type Observed struct {
 	Owner    Owner
 }
 
-// Snapshot is a typed set of listener observations.
+// Valid reports a real listener: unlike a configured endpoint, an observed one
+// always has an address.
+func (o Observed) Valid() bool { return o.Endpoint.port != 0 && !o.Endpoint.AnyFamily() }
+
+// Snapshot is a typed set of listener observations. Completeness and Reasons
+// are what the provider declares; Coverage says what that is worth.
 type Snapshot struct {
 	Completeness Completeness
+	Reasons      []Reason // why it is not Complete
 	Listeners    []Observed
 }

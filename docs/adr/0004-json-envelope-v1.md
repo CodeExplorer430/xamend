@@ -1,6 +1,6 @@
 # ADR-0004 Versioned JSON envelope xamend.doctor/v1
 
-Status: Accepted for B0 candidate (owner review pending) · Date: 2026-12-23
+Status: Accepted (owner accepted B0 on 2026-12-24) · Date: 2026-12-23
 
 ## Context
 A future GUI and scripts must consume the same findings as the CLI text.

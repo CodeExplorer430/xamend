@@ -4,6 +4,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/CodeExplorer430/xamend/internal/listener"
 )
 
 func endpoints(c Config) []string {
@@ -181,6 +183,10 @@ func FuzzParse(f *testing.F) {
 			if i.Line < 0 || i.Kind == "" {
 				t.Fatalf("invalid issue %+v", i)
 			}
+		}
+		state, _ := a.Coverage()
+		if state != a.State || (state == listener.Complete) != (len(a.Issues) == 0 && len(a.Listens) > 0) {
+			t.Fatalf("state %v (declared %v) does not match %d listens and issues %v", state, a.State, len(a.Listens), a.Issues)
 		}
 		if !reflect.DeepEqual(a, Parse(in, DefaultLimits)) {
 			t.Fatal("non-deterministic")

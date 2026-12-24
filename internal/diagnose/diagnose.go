@@ -21,7 +21,17 @@ const (
 	Error
 )
 
-func (s Severity) String() string { return [...]string{"info", "warning", "error"}[s] }
+func (s Severity) String() string {
+	switch s {
+	case Info:
+		return "info"
+	case Warning:
+		return "warning"
+	case Error:
+		return "error"
+	}
+	return "invalid"
+}
 
 // Code is a stable finding identifier (public contract).
 type Code string
@@ -73,10 +83,12 @@ type Result struct {
 // Run applies the rules. Output order is independent of input order.
 func Run(in Input) Result {
 	var r Result
-	r.configIssues(in.Config)
-	if c := in.Snapshot.Completeness; c != listener.Complete {
-		r.add(Finding{Code: SnapshotIncomplete, Severity: Warning, Detail: c.String()})
-		r.unknown("snapshot-"+c.String(), "listener visibility is limited")
+	if state, issues := in.Config.Coverage(); state != listener.Complete {
+		r.configIssues(issues)
+	}
+	if state, _ := in.Snapshot.Coverage(); state != listener.Complete {
+		r.add(Finding{Code: SnapshotIncomplete, Severity: Warning, Detail: state.String()})
+		r.unknown("snapshot-"+state.String(), "listener visibility is limited")
 	}
 
 	unique, dups := configured(in.Config)
@@ -87,11 +99,15 @@ func Run(in Input) Result {
 	overlaps := 0
 	for _, cfg := range unique {
 		for _, obs := range in.Snapshot.Listeners {
+			if !obs.Valid() {
+				continue // already counted against coverage
+			}
 			switch listener.Overlaps(cfg.ep, obs.Endpoint) {
+			case listener.No:
 			case listener.Yes:
 				overlaps++
 				r.owned(cfg, obs, in.SelectedRef)
-			case listener.Unknown:
+			default:
 				overlaps++
 				r.add(Finding{Code: DualStackUnknown, Severity: Warning, Configured: cfg.ep.String(),
 					Observed: obs.Endpoint.String(), Lines: cfg.lines})
@@ -120,13 +136,10 @@ func (r *Result) unknown(code, detail string) {
 	r.Unknowns = append(r.Unknowns, Unknown{code, detail})
 }
 
-func (r *Result) configIssues(c apacheconf.Config) {
-	if len(c.Issues) == 0 {
-		return
-	}
+func (r *Result) configIssues(issues []apacheconf.Issue) {
 	byKind := map[apacheconf.IssueKind][]int{}
 	var all []int
-	for _, i := range c.Issues {
+	for _, i := range issues {
 		byKind[i.Kind] = append(byKind[i.Kind], i.Line)
 		if i.Line > 0 {
 			all = append(all, i.Line)
@@ -169,12 +182,15 @@ type cfgEndpoint struct {
 	lines []int
 }
 
-// configured groups Listen directives by normalized endpoint, in
+// configured groups valid Listen directives by normalized endpoint, in
 // deterministic order, and reports those declared more than once.
 func configured(c apacheconf.Config) (unique, dups []cfgEndpoint) {
 	idx := map[string]*cfgEndpoint{}
 	var order []string
 	for _, l := range c.Listens {
+		if l.Endpoint.Port() == 0 {
+			continue // already counted against coverage
+		}
 		k := l.Endpoint.String()
 		if idx[k] == nil {
 			idx[k] = &cfgEndpoint{ep: l.Endpoint}
@@ -221,12 +237,13 @@ func (r *Result) sort() {
 }
 
 // Outcome summarizes a result: "incomplete" outranks "findings" outranks "clear".
+// A severity outside the list counts as actionable.
 func (r Result) Outcome() string {
-	if !r.Complete {
+	if !r.Complete || len(r.Unknowns) > 0 {
 		return "incomplete"
 	}
 	for _, f := range r.Findings {
-		if f.Severity == Error {
+		if f.Severity >= Error {
 			return "findings"
 		}
 	}

@@ -69,7 +69,7 @@ const (
 	Unknown
 )
 
-func (o Overlap) String() string { return [...]string{"no", "yes", "unknown"}[o] }
+func (o Overlap) String() string { return name(uint8(o), "unknown", "no", "yes", "unknown") }
 
 // Overlaps compares a configured endpoint with an observed one. The observed
 // endpoint must carry an address; otherwise the result is Unknown.

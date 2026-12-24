@@ -1,6 +1,6 @@
 # ADR-0001 Go, standard library only, one binary
 
-Status: Accepted for B0 candidate (owner review pending) · Date: 2026-12-23
+Status: Accepted (owner accepted B0 on 2026-12-24) · Date: 2026-12-23
 
 ## Context
 Users include students on locked-down lab machines. A single static executable per OS/architecture avoids runtime installs. Automatic toolchain downloads are not wanted.

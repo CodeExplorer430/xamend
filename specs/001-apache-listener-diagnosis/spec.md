@@ -1,6 +1,6 @@
 # Spec 001 — Apache listener diagnosis (B0 walking skeleton)
 
-Status: **IMPLEMENTED**, corrected after owner review (r2). The owner accepted the direction provisionally; final B0 acceptance is pending.
+Status: **ACCEPTED** by the owner on 2026-12-24 for its synthetic-only scope (r2). Merged as `6f006d1`; see `handoff.md`.
 Owner: project owner (see LICENSE holder). Author: AI-assisted draft. Revision: r2 (2026-12-24).
 
 ## 1. Problem and purpose
@@ -36,6 +36,8 @@ Student (reads text), maintainer (reads text/JSON), future GUI/adapter (consumes
 | R16 | Reproducible build: stdlib only, language minimum `go 1.22`, supported trusted toolchain (ADR-0001), `-trimpath`, `CGO_ENABLED=0`; no `go.sum`. | P1 |
 | R17 | Public materials: README with captured example and limits, compatibility matrix with unverified-by-default states, SECURITY.md, contribution guide, issue template, least-privilege CI workflow. | P1 |
 | R18 | Independence/legal: existing MIT license preserved; no implied Apache Friends endorsement; no vendor software, logos, configs or logs. | P0 |
+
+**Amendment, 2026-12-24 (spec 002 T01, ADR-0005).** The text above is the accepted B0 wording. R04's completeness gains two states: *unknown*, which is the zero value, and *invalid*; every state except *complete* needs a reason. R03's configuration carries the same state. A missing, malformed or ambiguous identity gives an unknown owner. Fixture results, output, finding codes and exit codes do not change.
 
 ## 5. Fixtures (synthetic scenarios → expected result)
 | ID | Config `Listen` | Snapshot | Expected | Exit |
